@@ -256,6 +256,8 @@ class MolecularDynamicsEngine:
 def calculate_blend_cost(composition: Dict[str, float], db: PolymerDatabase = None) -> float:
     if db is None:
         db = PolymerDatabase()
+    if not composition:
+        raise ValueError("Composition cannot be empty")
     return sum(
         fraction * db.get(polymer).cost_per_kg 
         for polymer, fraction in composition.items() 
@@ -267,6 +269,8 @@ def run_simulation(composition: Dict[str, float], years: int = 50,
                   temperature: float = 25, humidity: float = 60,
                   progress_callback=None) -> Tuple[List[Dict], Dict]:
     """Simplified interface for running simulations"""
+    if not composition:
+        raise ValueError("Composition cannot be empty")
     params = SimulationParameters(
         total_time=365 * years,
         temperature=temperature + 273.15,

@@ -1,0 +1,3 @@
+# Additional requirements for 3D visualization:
+# matplotlib>=3.5.0
+# plotly>=5.0.0 (optional - for interactive web viz)
